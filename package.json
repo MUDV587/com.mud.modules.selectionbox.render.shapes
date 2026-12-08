@@ -6,6 +6,7 @@
   "unity": "2022.3",
   "license": "MIT",
   "dependencies": {
+    "com.acegikmo.shapes": "4.5.1",
     "com.mud.modules.selectionbox.core": "0.1.0"
   },
   "author": { "name": "MUD", "email": "1071458987@qq.com", "url": "https://github.com/MUDV587" },

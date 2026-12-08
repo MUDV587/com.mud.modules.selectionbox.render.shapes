@@ -23,11 +23,7 @@
 
                           ],
     "versionDefines":  [
-                           {
-                               "name":  "ShapesRuntime",
-                               "expression":  "",
-                               "define":  "SELECTIONBOX_SHAPES"
-                           }
+
                        ],
     "noEngineReferences":  false
 }
