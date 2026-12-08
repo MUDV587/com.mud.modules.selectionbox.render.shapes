@@ -1,3 +1,4 @@
+#if SELECTIONBOX_SHAPES
 using Shapes;
 using UnityEngine;
 
@@ -149,3 +150,5 @@ namespace MUD.Modules.SelectionBox.Render.ShapesBackend
     }
 }
 
+
+#endif
