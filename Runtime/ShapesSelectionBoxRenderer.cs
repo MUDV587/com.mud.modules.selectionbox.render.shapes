@@ -23,13 +23,10 @@ namespace MUD.Modules.SelectionBox.Render.ShapesBackend
         private SelectionBoxSnapshot _snapshot;
         private bool _visible;
         private float _dashOffset;
-        private Camera _cachedMainCamera;
 
         public bool IsSupported => true;
         public bool IsVisible => _visible;
         public bool Supports(SelectionBoxFeature feature) => (Features & feature) == feature;
-
-        private Camera Cam => targetCamera != null ? targetCamera : (_cachedMainCamera != null ? _cachedMainCamera : (_cachedMainCamera = Camera.main));
 
         private void Update()
         {
@@ -41,11 +38,11 @@ namespace MUD.Modules.SelectionBox.Render.ShapesBackend
             _dashOffset += dt * s.DashSpeed * (s.DashDirection == 0f ? 1f : Mathf.Sign(s.DashDirection));
         }
 
-        public void ConfigureWorld(Camera worldCamera, float worldY = 0f) { targetCamera = worldCamera; _cachedMainCamera = null; this.worldY = worldY; }
+        public void ConfigureWorld(Camera worldCamera, float worldY = 0f) { targetCamera = worldCamera; this.worldY = worldY; }
         public void ConfigureScreenOverlay(Canvas canvas)
         {
             if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay && canvas.worldCamera != null)
-            { targetCamera = canvas.worldCamera; _cachedMainCamera = null; }
+            { targetCamera = canvas.worldCamera; }
         }
 
         public void SetLayering(SelectionBoxLayering layering) => _snapshot.Layering = layering;
@@ -64,7 +61,7 @@ namespace MUD.Modules.SelectionBox.Render.ShapesBackend
         private void OnRenderObject()
         {
             if (!_visible || !_snapshot.IsVisible) return;
-            var cam = Cam;
+            var cam = targetCamera;
             if (cam == null) return;
             if (Camera.current != cam && Camera.current != null && cam.cameraType == CameraType.Game && Camera.current.cameraType != CameraType.Game) return;
 
@@ -148,5 +145,6 @@ namespace MUD.Modules.SelectionBox.Render.ShapesBackend
         }
     }
 }
+
 
 
